@@ -10,7 +10,7 @@ function nvanResult_(value) {
 }
 
 function nvanValidId_(value) {
-  return typeof value === "string" && value.length <= 60 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+  return typeof value === "string" && value.length <= 60 && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(value);
 }
 
 function nvanViewUrl_(id) {
