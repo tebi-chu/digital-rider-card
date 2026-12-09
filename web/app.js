@@ -248,6 +248,7 @@
     const result = await api("getProfile", { token });
     if (cacheProfile) saveCachedProfile(result.profile);
     renderCard(result.profile);
+    void window.nvanReadCard?.(profileId, () => api("nvanIssue", { token }));
   }
 
   async function start() {
@@ -264,7 +265,9 @@
       if (!status.exists) throw new Error("指定されたDigitalCardが見つかりません。");
       if (!status.pinRequired && status.profile) {
         saveCachedProfile(status.profile);
-        return renderCard(status.profile);
+        renderCard(status.profile);
+        void window.nvanReadCard?.(profileId, () => api("nvanIssue"));
+        return;
       }
       if (!status.pinRequired) return await loadProfile("", true);
       localStorage.removeItem(profileCacheKey);

@@ -22,6 +22,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (/^nvan(Health|CardInfo|Issue|Redeem)$/.test(String(body.action))) return nvanRoute_(body);
     if (isLegacySync_(body)) return legacySync_(body);
     if (body.action === "status") return publicStatus_(body);
     if (body.action === "verifyPin") return publicVerifyPin_(body);
