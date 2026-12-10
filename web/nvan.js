@@ -28,7 +28,7 @@
   if (attempted && ["registered", "pending"].includes(params.get("nvan_read"))) {
     notice(params.get("nvan_read") === "registered"
       ? "N-VAN TRANSPORTERに名刺を登録しました。"
-      : "読み取りを保存しました。このブラウザでN-VAN TRANSPORTERにログインすると名刺が登録されます。", true);
+      : "読み取りを保存しました。「みんなのN-VAN」で名刺アイコンを表示するには、一度下の「N-VAN TRANSPORTERを開く」から進み、ログインしてください。", true);
     const cleaned = new URL(location.href);
     cleaned.searchParams.delete("nvan_read");
     history.replaceState(null, "", cleaned.href);
