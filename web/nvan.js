@@ -53,7 +53,6 @@
       }).then((response) => response.ok ? response.json() : null);
       clearTimeout(timer);
       if (!ready?.ready) return;
-      notice("N-VAN TRANSPORTERへの読み取りを保存しています。少しお待ちください。");
       const issued = await Promise.race([
         api("nvanIssue"),
         new Promise((_, reject) => { issueTimer = setTimeout(() => reject(new Error("timeout")), 15000); }),
